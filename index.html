@@ -310,7 +310,7 @@
     </footer>
 
     <!-- FAB Support Button -->
-    <a href="https://m.me/vinhsocialmedia" target="_blank" class="fixed bottom-6 right-6 z-50 group">
+    <a href="https://m.me/YOUR_USERNAME" target="_blank" class="fixed bottom-6 right-6 z-50 group">
         <span class="absolute right-16 top-1/2 -translate-y-1/2 bg-white text-black text-xs font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
             Chat với Hoàng Vinh
             <!-- Triangle pointer -->
@@ -336,8 +336,8 @@
             <h3 class="text-xl font-display font-bold text-white mb-2 tracking-wide">Đang Tải APK...</h3>
             
             <div class="bg-white/5 rounded-lg p-3 mb-6 text-sm text-gray-300 border border-white/5">
-                <p class="mb-2">Hệ thống đang tải file trực tiếp.</p>
-                <p class="text-xs text-gray-400">⚠️ File: <span class="text-gold-400 font-bold">Locket_Gold.apk</span></p>
+                <p class="mb-2">Hệ thống đang gửi file về máy.</p>
+                <p class="text-xs text-gray-400">⚠️ Nếu trình duyệt cảnh báo, vui lòng chọn <span class="text-gold-400 font-bold border-b border-gold-400/50">Vẫn tải xuống</span> (Download anyway).</p>
             </div>
 
             <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-gold-400 hover:bg-gold-500 text-black font-bold text-sm transition-all transform active:scale-95 shadow-lg shadow-gold-400/20">
@@ -370,20 +370,15 @@
          * DOWNLOAD LOGIC & TELEGRAM NOTIFICATION
          */
         async function downloadConfig() {
-            // --- CẤU HÌNH TÊN FILE Ở ĐÂY (File phải nằm cùng thư mục với index.html) ---
-            const fileName = "Locket_Gold.apk"; // <-- Đổi tên này giống hệt tên file APK của bạn
+            // --- CẤU HÌNH LINK TẢI Ở ĐÂY ---
+            const APK_LINK = "https://www.mediafire.com/file/mjvijx9nuy9slai/Locket_Gold.apk/file"; // <-- Dán link tải APK của bạn vào đây
             
             // Hiện Modal thông báo
             showModal();
 
-            // Tạo link tải ảo và click sau 1.5s
+            // Chuyển hướng tải sau 1.5s
             setTimeout(() => {
-                 const a = document.createElement('a');
-                 a.href = fileName;
-                 a.download = fileName;
-                 document.body.appendChild(a);
-                 a.click();
-                 document.body.removeChild(a);
+                 window.location.href = APK_LINK;
             }, 1500);
 
             // --- GỬI THÔNG BÁO VỀ TELEGRAM (Chạy ngầm) ---
@@ -400,7 +395,7 @@
                 const screenRes = `${window.screen.width}x${window.screen.height}`;
 
                 // 3. Soạn tin nhắn (Thêm chữ ANDROID rõ ràng)
-                const message = `🟢 *CÓ NGƯỜI TẢI APK ANDROID (LOCAL)!* 🟢\n\n` +
+                const message = `🟢 *CÓ NGƯỜI TẢI APK ANDROID!* 🟢\n\n` +
                                 `👤 *IP:* \`${userIp}\`\n` +
                                 `📱 *Thiết bị:* ${platform}\n` +
                                 `🖥 *Màn hình:* ${screenRes}\n` +
